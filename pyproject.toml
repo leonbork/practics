@@ -1,0 +1,115 @@
+[tool.coverage.run]
+source = ["problems", "data_structures"]
+omit = [
+    "*/tests/*",
+    "*/test_*.py",
+    "*/__pycache__/*",
+    "*/venv/*",
+]
+branch = true
+parallel = true
+
+[tool.coverage.report]
+precision = 2
+show_missing = true
+skip_covered = false
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+    "@abstractmethod",
+]
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+# Markers
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+    "smoke: marks tests as smoke tests",
+    "regression: marks tests for regression testing",
+    
+    # Problem categories
+    "arrays: Tests for array problems",
+    "strings: Tests for string problems",
+    "linked_list: Tests for linked list problems",
+    "tree: Tests for tree problems",
+    "graph: Tests for graph problems",
+    "dp: Tests for dynamic programming problems",
+    "sorting: Tests for sorting algorithms",
+    "searching: Tests for searching algorithms",
+    "system_design: Tests for system design problems",
+    
+    # Techniques
+    "hash_map: Tests using hash map/dictionary",
+    "sliding_window: Tests using sliding window technique",
+    "two_pointer: Tests using two pointer technique",
+    "dfs: Tests using depth-first search",
+    "bfs: Tests using breadth-first search",
+    "binary_search: Tests using binary search",
+    "divide_conquer: Tests using divide and conquer",
+    "optimization: Tests for optimization problems",
+    "api: Tests for API design/usage",
+    
+    # Difficulty
+    "easy: Easy difficulty problems",
+    "medium: Medium difficulty problems",
+    "hard: Hard difficulty problems",
+]
+
+# Output options
+addopts = [
+    "-v",
+    "--strict-markers",
+    "--strict-config",
+    "--tb=short",
+    "--cov=problems",
+    "--cov=data_structures",
+    "--cov-report=html",
+    "--cov-report=term-missing:skip-covered",
+    "--cov-branch",
+]
+
+# Timeout for tests (prevent hanging)
+timeout = 300
+
+# Parallel execution
+# addopts = ["-n", "auto"]  # Uncomment to run tests in parallel
+
+# Warnings
+filterwarnings = [
+    "error",
+    "ignore::UserWarning",
+    "ignore::DeprecationWarning",
+]
+
+# Logging
+log_cli = true
+log_cli_level = "INFO"
+log_cli_format = "%(asctime)s [%(levelname)8s] %(message)s"
+log_cli_date_format = "%Y-%m-%d %H:%M:%S"
+
+# Test discovery
+norecursedirs = [
+    ".*",
+    "build",
+    "dist",
+    "CVS",
+    "_darcs",
+    "{arch}",
+    "*.egg",
+    "venv",
+    "env",
+]
