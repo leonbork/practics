@@ -82,7 +82,7 @@ jobs:
     
     - name: Install linting tools
       run: |
-        pip install flake8 black isort mypy
+        pip install flake8 black==25.11.0 isort mypy
     
     - name: Run flake8
       run: |
