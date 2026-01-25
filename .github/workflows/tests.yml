@@ -11,12 +11,15 @@ permissions:
   contents: write
 
 jobs:
-  test:
-    runs-on: ${{ matrix.os }}
+  # ============================================================================
+  # Linux Tests
+  # ============================================================================
+  test-linux:
+    name: Linux Tests
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
         python-version: ['3.8', '3.9', '3.10', '3.11', '3.12']
     
     steps:
@@ -41,14 +44,14 @@ jobs:
       uses: codecov/codecov-action@v3
       with:
         file: ./coverage.xml
-        flags: unittests
-        name: codecov-umbrella
+        flags: unittests-linux
+        name: codecov-linux-${{ matrix.python-version }}
         fail_ci_if_error: false
     
     - name: Archive coverage reports
       uses: actions/upload-artifact@v4
       with:
-        name: coverage-report-${{ matrix.os }}-${{ matrix.python-version }}
+        name: coverage-linux-${{ matrix.python-version }}
         path: htmlcov/
     
     - name: Run specific test categories
@@ -63,14 +66,14 @@ jobs:
     
     - name: Generate Allure Report
       uses: simple-elf/allure-report-action@master
-      if: always() && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
+      if: always() && matrix.python-version == '3.11'
       with:
         allure_results: allure-results
         allure_history: allure-history
         keep_reports: 20
     
     - name: Deploy Allure Report to GitHub Pages
-      if: always() && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
+      if: always() && matrix.python-version == '3.11'
       uses: peaceiris/actions-gh-pages@v3
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -78,8 +81,117 @@ jobs:
         publish_dir: allure-history
         force_orphan: true
 
+  # ============================================================================
+  # macOS Tests
+  # ============================================================================
+  test-macos:
+    name: macOS Tests
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.8', '3.9', '3.10', '3.11', '3.12']
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ matrix.python-version }}
+        cache: 'pip'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Run tests with coverage
+      run: |
+        pytest --cov=problems --cov=data_structures --cov-report=xml --cov-report=html --alluredir=allure-results
+    
+    - name: Upload coverage to Codecov
+      uses: codecov/codecov-action@v3
+      with:
+        file: ./coverage.xml
+        flags: unittests-macos
+        name: codecov-macos-${{ matrix.python-version }}
+        fail_ci_if_error: false
+    
+    - name: Archive coverage reports
+      uses: actions/upload-artifact@v4
+      with:
+        name: coverage-macos-${{ matrix.python-version }}
+        path: htmlcov/
+    
+    - name: Run specific test categories
+      run: |
+        pytest -m easy
+        pytest -m medium
+        pytest -m "arrays or strings"
+    
+    - name: Run performance tests
+      run: |
+        pytest -m "not slow" --benchmark-only
 
+  # ============================================================================
+  # Windows Tests
+  # ============================================================================
+  test-windows:
+    name: Windows Tests
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.8', '3.9', '3.10', '3.11', '3.12']
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ matrix.python-version }}
+        cache: 'pip'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Run tests with coverage
+      run: |
+        pytest --cov=problems --cov=data_structures --cov-report=xml --cov-report=html --alluredir=allure-results
+    
+    - name: Upload coverage to Codecov
+      uses: codecov/codecov-action@v3
+      with:
+        file: ./coverage.xml
+        flags: unittests-windows
+        name: codecov-windows-${{ matrix.python-version }}
+        fail_ci_if_error: false
+    
+    - name: Archive coverage reports
+      uses: actions/upload-artifact@v4
+      with:
+        name: coverage-windows-${{ matrix.python-version }}
+        path: htmlcov/
+    
+    - name: Run specific test categories
+      run: |
+        pytest -m easy
+        pytest -m medium
+        pytest -m "arrays or strings"
+    
+    - name: Run performance tests
+      run: |
+        pytest -m "not slow" --benchmark-only
+
+  # ============================================================================
+  # Code Quality
+  # ============================================================================
   lint:
+    name: Code Quality
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
@@ -109,7 +221,11 @@ jobs:
       run: |
         mypy problems data_structures --ignore-missing-imports
 
+  # ============================================================================
+  # Security Scan
+  # ============================================================================
   security:
+    name: Security Scan
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
