@@ -60,7 +60,7 @@ jobs:
     
     - name: Get Allure history
       uses: actions/checkout@v4
-      if: always()
+      if: always() && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
       continue-on-error: true
       with:
         ref: gh-pages
@@ -68,7 +68,7 @@ jobs:
     
     - name: Generate Allure Report
       uses: simple-elf/allure-report-action@master
-      if: always()
+      if: always() && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
       with:
         allure_results: allure-results
         allure_history: allure-history
@@ -81,6 +81,7 @@ jobs:
         github_token: ${{ secrets.GITHUB_TOKEN }}
         publish_branch: gh-pages
         publish_dir: allure-history
+        force_orphan: true
 
 
   lint:
