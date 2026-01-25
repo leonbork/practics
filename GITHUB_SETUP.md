@@ -54,7 +54,7 @@ Then connect locally:
 
 ```bash
 # Add remote
-git remote add origin https://github.com/YOUR_USERNAME/practics.git
+git remote add origin https://github.com/leonbork/practics.git
 
 # Push code
 git branch -M main
@@ -93,8 +93,8 @@ git push -u origin main
 Edit `README.md` and replace `YOUR_USERNAME` with your GitHub username:
 
 ```markdown
-[![Tests](https://github.com/YOUR_USERNAME/practics/workflows/Tests/badge.svg)]
-[![Coverage](https://codecov.io/gh/YOUR_USERNAME/practics/branch/main/graph/badge.svg)]
+[![Tests](https://github.com/leonbork/practics/workflows/Tests/badge.svg)]
+[![Coverage](https://codecov.io/gh/leonbork/practics/branch/main/graph/badge.svg)]
 ```
 
 Commit and push:
