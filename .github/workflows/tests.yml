@@ -58,14 +58,6 @@ jobs:
       run: |
         pytest -m "not slow" --benchmark-only
     
-    - name: Get Allure history
-      uses: actions/checkout@v4
-      if: always() && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
-      continue-on-error: true
-      with:
-        ref: gh-pages
-        path: gh-pages
-    
     - name: Generate Allure Report
       uses: simple-elf/allure-report-action@master
       if: always() && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
