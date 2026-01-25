@@ -1,13 +1,14 @@
 """Tests for Linked Lists problems."""
 
-import pytest
-import sys
 import os
+import sys
+
+import pytest
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from data_structures import ListNode, create_linked_list, linked_list_to_list
-from problems.linked_lists import reverse_linked_list, has_cycle, merge_two_lists
+from problems.linked_lists import has_cycle, merge_two_lists, reverse_linked_list
 
 
 class TestReverseLinkedList:

@@ -21,7 +21,7 @@ def two_sum(nums: List[int], target: int) -> Optional[List[int]]:
         >>> two_sum([2, 7, 11, 15], 9)
         [0, 1]
     """
-    seen = {}
+    seen: dict[int, int] = {}
     for i, num in enumerate(nums):
         complement = target - num
         if complement in seen:

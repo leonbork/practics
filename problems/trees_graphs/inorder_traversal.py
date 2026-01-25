@@ -1,6 +1,7 @@
 """Inorder Traversal problem implementation."""
 
-from typing import Optional, List
+from typing import List, Optional
+
 from data_structures.binary_tree import TreeNode
 
 

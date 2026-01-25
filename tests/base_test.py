@@ -8,8 +8,10 @@ Provides:
 - Shared test data
 """
 
+from typing import Any, List, Optional
+
 import pytest
-from typing import List, Any, Optional
+
 from data_structures import ListNode, TreeNode, linked_list_to_list, tree_to_list
 
 

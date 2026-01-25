@@ -1,6 +1,7 @@
 """Validate Binary Search Tree problem implementation."""
 
 from typing import Optional
+
 from data_structures.binary_tree import TreeNode
 
 

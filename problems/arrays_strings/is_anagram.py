@@ -22,7 +22,7 @@ def is_anagram(s: str, t: str) -> bool:
     if len(s) != len(t):
         return False
 
-    char_count = {}
+    char_count: dict[str, int] = {}
 
     for char in s:
         char_count[char] = char_count.get(char, 0) + 1

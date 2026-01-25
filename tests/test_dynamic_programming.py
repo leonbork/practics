@@ -1,12 +1,13 @@
 """Tests for Dynamic Programming problems."""
 
-import pytest
-import sys
 import os
+import sys
+
+import pytest
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from problems.dynamic_programming import climb_stairs, rob, coin_change
+from problems.dynamic_programming import climb_stairs, coin_change, rob
 
 
 class TestClimbStairs:

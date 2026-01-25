@@ -18,7 +18,7 @@ def longest_substring_without_repeating(s: str) -> int:
         >>> longest_substring_without_repeating("abcabcbb")
         3
     """
-    char_index = {}
+    char_index: dict[str, int] = {}
     max_length = 0
     start = 0
 

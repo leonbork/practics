@@ -1,6 +1,7 @@
 """Detect Cycle in Linked List problem implementation."""
 
 from typing import Optional
+
 from data_structures.linked_list import ListNode
 
 

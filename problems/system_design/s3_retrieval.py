@@ -1,7 +1,7 @@
 """S3 File Retrieval problem implementation."""
 
-from typing import List, Optional, Dict
 from datetime import datetime
+from typing import Dict, List, Optional
 
 
 class S3API:

@@ -1,6 +1,7 @@
 """Maximum Depth of Binary Tree problem implementation."""
 
 from typing import Optional
+
 from data_structures.binary_tree import TreeNode
 
 

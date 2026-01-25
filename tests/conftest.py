@@ -8,16 +8,16 @@ This file provides:
 - Reusable test data
 """
 
-import pytest
-import sys
 import os
-from typing import List, Generator
+import sys
+from typing import Generator, List
+
+import pytest
 
 # Add project root to path for imports
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from data_structures import ListNode, TreeNode, create_linked_list, create_binary_tree
-
+from data_structures import ListNode, TreeNode, create_binary_tree, create_linked_list
 
 # ============================================================================
 # Session-level fixtures (run once per test session)

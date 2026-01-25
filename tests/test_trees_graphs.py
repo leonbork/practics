@@ -1,13 +1,14 @@
 """Tests for Trees and Graphs problems."""
 
-import pytest
-import sys
 import os
+import sys
+
+import pytest
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from data_structures import TreeNode, create_binary_tree
-from problems.trees_graphs import inorder_traversal, max_depth, is_valid_bst
+from problems.trees_graphs import inorder_traversal, is_valid_bst, max_depth
 
 
 class TestInorderTraversal:

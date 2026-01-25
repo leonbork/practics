@@ -29,4 +29,4 @@ def coin_change(coins: List[int], amount: int) -> int:
             if coin <= i:
                 dp[i] = min(dp[i], dp[i - coin] + 1)
 
-    return dp[amount] if dp[amount] != float("inf") else -1
+    return -1 if dp[amount] == float("inf") else int(dp[amount])
