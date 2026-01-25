@@ -12,6 +12,7 @@ import os
 import sys
 from typing import Generator, List
 
+import allure
 import pytest
 
 # Add project root to path for imports
@@ -30,6 +31,21 @@ def test_session_setup():
     print("\n🚀 Starting test session...")
     yield
     print("\n✅ Test session complete!")
+
+
+@pytest.fixture(scope="session", autouse=True)
+def allure_environment(request):
+    """Set Allure environment information."""
+    # Write environment info to allure-results directory
+    allure_dir = "allure-results"
+    if not os.path.exists(allure_dir):
+        os.makedirs(allure_dir)
+
+    env_file = os.path.join(allure_dir, "environment.properties")
+    with open(env_file, "w") as f:
+        f.write(f"Python={sys.version.split()[0]}\\n")
+        f.write(f"Platform={sys.platform}\\n")
+        f.write(f"Pytest={pytest.__version__}\\n")
 
 
 # ============================================================================
@@ -181,7 +197,10 @@ def pytest_runtest_setup(item):
     Called before each test runs.
     Can be used for per-test setup.
     """
-    pass
+    # Add test metadata to Allure
+    if hasattr(item, "function"):
+        allure.dynamic.description(item.function.__doc__ or "No description")
+        allure.dynamic.label("host", sys.platform)
 
 
 def pytest_runtest_teardown(item, nextitem):
@@ -189,7 +208,13 @@ def pytest_runtest_teardown(item, nextitem):
     Called after each test runs.
     Can be used for per-test cleanup.
     """
-    pass
+    # Attach test output on failure
+    if hasattr(item, "rep_call") and item.rep_call.failed:
+        allure.attach(
+            str(item.rep_call.longrepr),
+            name="Test Failure Details",
+            attachment_type=allure.attachment_type.TEXT,
+        )
 
 
 # ============================================================================
@@ -260,3 +285,18 @@ def benchmark_timer():
         print(f"\n⏱️  {name}: {elapsed:.4f}s")
 
     return timer
+
+
+@pytest.fixture
+def allure_step():
+    """
+    Provide Allure step context manager for detailed test logging.
+
+    Usage:
+        def test_something(allure_step):
+            with allure_step("Step 1: Prepare data"):
+                # preparation code
+            with allure_step("Step 2: Execute"):
+                # execution code
+    """
+    return allure.step

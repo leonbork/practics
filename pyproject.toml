@@ -80,6 +80,8 @@ addopts = [
     "--cov-report=html",
     "--cov-report=term-missing:skip-covered",
     "--cov-branch",
+    "--alluredir=allure-results",
+    "--clean-alluredir",
 ]
 
 # Timeout for tests (prevent hanging)

@@ -32,7 +32,7 @@ jobs:
     
     - name: Run tests with coverage
       run: |
-        pytest --cov=problems --cov=data_structures --cov-report=xml --cov-report=html
+        pytest --cov=problems --cov=data_structures --cov-report=xml --cov-report=html --alluredir=allure-results
     
     - name: Upload coverage to Codecov
       uses: codecov/codecov-action@v3
@@ -58,17 +58,30 @@ jobs:
       run: |
         pytest -m "not slow" --benchmark-only
     
-    - name: Generate test report
+    - name: Get Allure history
+      uses: actions/checkout@v4
       if: always()
-      run: |
-        pytest --html=report.html --self-contained-html
-    
-    - name: Upload test report
-      if: always()
-      uses: actions/upload-artifact@v4
+      continue-on-error: true
       with:
-        name: test-report-${{ matrix.os }}-${{ matrix.python-version }}
-        path: report.html
+        ref: gh-pages
+        path: gh-pages
+    
+    - name: Generate Allure Report
+      uses: simple-elf/allure-report-action@master
+      if: always()
+      with:
+        allure_results: allure-results
+        allure_history: allure-history
+        keep_reports: 20
+    
+    - name: Deploy Allure Report to GitHub Pages
+      if: always() && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
+      uses: peaceiris/actions-gh-pages@v3
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_branch: gh-pages
+        publish_dir: allure-history
+
 
   lint:
     runs-on: ubuntu-latest

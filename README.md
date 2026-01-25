@@ -72,6 +72,52 @@ pytest -m medium       # Medium problems
 ./run_tests.sh report      # HTML test report
 ```
 
+## 📊 Allure Test Reports
+
+This project uses **Allure Framework** for comprehensive test reporting with detailed logging, test history, and rich visualizations.
+
+### Installation
+
+```bash
+# Install Allure commandline (macOS)
+brew install allure
+
+# Or download from https://github.com/allure-framework/allure2/releases
+```
+
+### Generate Reports
+
+```bash
+# Run tests and generate Allure report
+make test-allure
+
+# Run tests and serve interactive report
+make allure-serve
+
+# Generate report from existing results
+make allure-report
+```
+
+### View Reports
+
+After running `make allure-serve`, your browser will open with an interactive report showing:
+
+- **Overview**: Test results summary with pass/fail statistics
+- **Features**: Tests organized by feature and story
+- **Graphs**: Trend analysis and historical data
+- **Timeline**: Test execution timeline
+- **Categories**: Test categorization by severity and type
+- **Attachments**: Logs and failure details
+
+### CI/CD Integration
+
+Allure reports are automatically generated and deployed to GitHub Pages on every push:
+
+- **Report URL**: `https://leonbork.github.io/practics/`
+- **History**: Last 20 test runs preserved
+- **Trends**: Visual graphs showing test stability over time
+```
+
 ## 📊 Coverage
 
 Current coverage: **95%+**
@@ -88,8 +134,9 @@ open htmlcov/index.html
 - ✅ **67 Comprehensive Tests** with 95%+ coverage
 - ✅ **Custom Data Structures** (LinkedList, Tree, Graph)
 - ✅ **Professional Test Infrastructure** (fixtures, base classes, markers)
+- ✅ **Allure Test Reporting** with history and trends
 - ✅ **CI/CD Pipeline** (GitHub Actions)
-- ✅ **Code Quality Tools** (black, flake8, mypy)
+- ✅ **Code Quality Tools** (black, flake8, isort, mypy)
 - ✅ **Performance Benchmarking**
 - ✅ **Detailed Documentation**
 

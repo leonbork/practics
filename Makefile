@@ -20,6 +20,11 @@ help:
 	@echo "  make test-medium    - Run medium problems"
 	@echo "  make test-watch     - Run tests in watch mode"
 	@echo ""
+	@echo "Allure Reports:"
+	@echo "  make test-allure    - Run tests and generate Allure report"
+	@echo "  make allure-serve   - Generate and serve Allure report"
+	@echo "  make allure-report  - Generate Allure report from results"
+	@echo ""
 	@echo "Code Quality:"
 	@echo "  make lint           - Run linters"
 	@echo "  make format         - Format code"
@@ -60,6 +65,18 @@ test-medium:
 test-watch:
 	pytest-watch -- -v
 
+# Allure Reporting
+test-allure:
+	pytest --alluredir=allure-results
+	allure generate allure-results -o allure-report --clean
+
+allure-serve:
+	pytest --alluredir=allure-results
+	allure serve allure-results
+
+allure-report:
+	allure generate allure-results -o allure-report --clean
+
 # Code Quality
 lint:
 	flake8 problems data_structures tests
@@ -75,7 +92,7 @@ type-check:
 
 # Cleanup
 clean:
-	rm -rf .pytest_cache htmlcov .coverage coverage.xml report.html
+	rm -rf .pytest_cache htmlcov .coverage coverage.xml allure-results allure-report
 	find . -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true
 	find . -type f -name "*.pyc" -delete
 

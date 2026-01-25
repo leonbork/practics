@@ -51,6 +51,11 @@ cover/
 report.html
 .pytest_cache/
 
+# Allure reports
+allure-results/
+allure-report/
+.allure/
+
 # Translations
 *.mo
 *.pot

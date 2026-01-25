@@ -3,6 +3,7 @@
 import os
 import sys
 
+import allure
 import pytest
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -11,27 +12,38 @@ from data_structures import ListNode, create_linked_list, linked_list_to_list
 from problems.linked_lists import has_cycle, merge_two_lists, reverse_linked_list
 
 
+@allure.feature("Linked Lists")
+@allure.story("Reverse Linked List")
 class TestReverseLinkedList:
+    @allure.title("Test reverse basic linked list")
+    @allure.severity(allure.severity_level.CRITICAL)
     @pytest.mark.linked_list
     @pytest.mark.two_pointer
     @pytest.mark.easy
     def test_basic(self):
+        """Verify reverse_linked_list correctly reverses a linked list."""
         head = create_linked_list([1, 2, 3, 4, 5])
         reversed_head = reverse_linked_list(head)
         assert linked_list_to_list(reversed_head) == [5, 4, 3, 2, 1]
 
+    @allure.title("Test reverse single node")
+    @allure.severity(allure.severity_level.NORMAL)
     @pytest.mark.linked_list
     @pytest.mark.two_pointer
     @pytest.mark.easy
     def test_single_node(self):
+        """Verify reverse_linked_list handles single node."""
         head = create_linked_list([1])
         reversed_head = reverse_linked_list(head)
         assert linked_list_to_list(reversed_head) == [1]
 
+    @allure.title("Test reverse empty list")
+    @allure.severity(allure.severity_level.MINOR)
     @pytest.mark.linked_list
     @pytest.mark.two_pointer
     @pytest.mark.easy
     def test_empty_list(self):
+        """Verify reverse_linked_list handles empty list."""
         assert reverse_linked_list(None) is None
 
 
