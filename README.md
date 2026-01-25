@@ -1,7 +1,7 @@
 # Python Interview Practice
 
-[![Tests](https://github.com/YOUR_USERNAME/practics/workflows/Tests/badge.svg)](https://github.com/YOUR_USERNAME/practics/actions)
-[![Coverage](https://codecov.io/gh/YOUR_USERNAME/practics/branch/main/graph/badge.svg)](https://codecov.io/gh/YOUR_USERNAME/practics)
+[![Tests](https://github.com/leonbork/practics/workflows/Tests/badge.svg)](https://github.com/leonbork/practics/actions)
+[![Coverage](https://codecov.io/gh/leonbork/practics/branch/main/graph/badge.svg)](https://codecov.io/gh/leonbork/practics)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -12,7 +12,7 @@ A comprehensive, **enterprise-grade** Python project for coding interview practi
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/practics.git
+git clone https://github.com/leonbork/practics.git
 cd practics
 
 # Setup virtual environment
