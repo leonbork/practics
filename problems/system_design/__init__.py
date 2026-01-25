@@ -8,8 +8,8 @@ from .s3_retrieval import (
 )
 
 __all__ = [
-    'S3API',
-    'retrieve_all_files_naive',
-    'retrieve_all_files_optimized',
-    'retrieve_all_files_with_rate_limiting',
+    "S3API",
+    "retrieve_all_files_naive",
+    "retrieve_all_files_optimized",
+    "retrieve_all_files_with_rate_limiting",
 ]

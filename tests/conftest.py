@@ -14,7 +14,7 @@ import os
 from typing import List, Generator
 
 # Add project root to path for imports
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from data_structures import ListNode, TreeNode, create_linked_list, create_binary_tree
 
@@ -22,6 +22,7 @@ from data_structures import ListNode, TreeNode, create_linked_list, create_binar
 # ============================================================================
 # Session-level fixtures (run once per test session)
 # ============================================================================
+
 
 @pytest.fixture(scope="session", autouse=True)
 def test_session_setup():
@@ -34,6 +35,7 @@ def test_session_setup():
 # ============================================================================
 # Function-level fixtures (run for each test)
 # ============================================================================
+
 
 @pytest.fixture
 def sample_array() -> List[int]:
@@ -87,11 +89,12 @@ def empty_string() -> str:
 # Cleanup fixtures
 # ============================================================================
 
+
 @pytest.fixture
 def cleanup_temp_data():
     """
     Fixture that provides cleanup after test.
-    
+
     Usage:
         def test_something(cleanup_temp_data):
             temp_data = cleanup_temp_data
@@ -121,6 +124,7 @@ def reset_state():
 # Parametrize helpers
 # ============================================================================
 
+
 def array_test_cases():
     """Common array test cases for parametrized tests."""
     return [
@@ -145,10 +149,11 @@ def string_test_cases():
 # Custom pytest hooks
 # ============================================================================
 
+
 def pytest_collection_modifyitems(config, items):
     """
     Modify test collection to add custom behavior.
-    
+
     This hook runs after test collection and can:
     - Add markers dynamically
     - Skip tests based on conditions
@@ -167,12 +172,8 @@ def pytest_configure(config):
     Called once at the start of a test run.
     """
     # Register custom markers (already in pytest.ini, but can add more here)
-    config.addinivalue_line(
-        "markers", "integration: mark test as integration test"
-    )
-    config.addinivalue_line(
-        "markers", "slow: mark test as slow running"
-    )
+    config.addinivalue_line("markers", "integration: mark test as integration test")
+    config.addinivalue_line("markers", "slow: mark test as slow running")
 
 
 def pytest_runtest_setup(item):
@@ -195,18 +196,20 @@ def pytest_runtest_teardown(item, nextitem):
 # Assertion helpers
 # ============================================================================
 
+
 def assert_linked_lists_equal(l1: ListNode, l2: ListNode) -> None:
     """
     Assert that two linked lists are equal.
-    
+
     Args:
         l1: First linked list
         l2: Second linked list
-        
+
     Raises:
         AssertionError: If lists are not equal
     """
     from data_structures import linked_list_to_list
+
     list1 = linked_list_to_list(l1)
     list2 = linked_list_to_list(l2)
     assert list1 == list2, f"Lists not equal: {list1} != {list2}"
@@ -215,15 +218,16 @@ def assert_linked_lists_equal(l1: ListNode, l2: ListNode) -> None:
 def assert_trees_equal(t1: TreeNode, t2: TreeNode) -> None:
     """
     Assert that two binary trees are equal.
-    
+
     Args:
         t1: First tree
         t2: Second tree
-        
+
     Raises:
         AssertionError: If trees are not equal
     """
     from data_structures import tree_to_list
+
     tree1 = tree_to_list(t1)
     tree2 = tree_to_list(t2)
     assert tree1 == tree2, f"Trees not equal: {tree1} != {tree2}"
@@ -233,11 +237,12 @@ def assert_trees_equal(t1: TreeNode, t2: TreeNode) -> None:
 # Performance testing helpers
 # ============================================================================
 
+
 @pytest.fixture
 def benchmark_timer():
     """
     Simple timer for benchmarking test performance.
-    
+
     Usage:
         def test_performance(benchmark_timer):
             with benchmark_timer("my operation"):
@@ -246,12 +251,12 @@ def benchmark_timer():
     """
     import time
     from contextlib import contextmanager
-    
+
     @contextmanager
     def timer(name: str):
         start = time.time()
         yield
         elapsed = time.time() - start
         print(f"\n⏱️  {name}: {elapsed:.4f}s")
-    
+
     return timer
